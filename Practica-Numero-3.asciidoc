@@ -1,4 +1,6 @@
-Se realiza la práctica número 3 en github, se adjunta a continuación en los documentos las respectivas evidencias junto a los archivos que contienen las capturas y los escritos de cada paso solicitado.
+Resumen de la Práctica 
+
+-Se realiza la práctica número 3 en github, se adjunta a continuación en los documentos las respectivas evidencias junto a los archivos que contienen las capturas y los escritos de cada paso solicitado.
 
 [Comandos utilizados para configurar el script.pdf](https://github.com/user-attachments/files/18341465/Comandos.utilizados.para.configurar.el.script.pdf)
 
