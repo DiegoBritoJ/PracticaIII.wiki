@@ -1,0 +1,9 @@
+Se realiza la práctica número 3 en github, se adjunta a continuación en los documentos las respectivas evidencias junto a los archivos que contienen las capturas y los escritos de cada paso solicitado.
+
+[Comandos utilizados para configurar el script.pdf](https://github.com/user-attachments/files/18341465/Comandos.utilizados.para.configurar.el.script.pdf)
+
+[Diego Brito-07_01_2025.csv](https://github.com/user-attachments/files/18341467/Diego.Brito-07_01_2025.csv)
+
+[logs.txt](https://github.com/user-attachments/files/18341468/logs.txt)
+
+El archivo.sh se lo entrega de manera aparte debido a que la plataforma github no es compatible con el formato.sh  
