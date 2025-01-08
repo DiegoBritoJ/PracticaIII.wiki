@@ -1,6 +1,107 @@
 Resumen de la Práctica 
 
--Se realiza la práctica número 3 en github, se adjunta a continuación en los documentos las respectivas evidencias junto a los archivos que contienen las capturas y los escritos de cada paso solicitado.
+- Se realiza la práctica número 3 en github, se adjunta a continuación en los documentos las respectivas evidencias junto a los archivos que contienen las capturas y los escritos de cada paso solicitado. Además de que se realizó el respectivo trabajo solicitado, adjuntado distintas evidencias y comprobaciones del correcto funcionamiento y, se logra comprender mejor durante la practica el cómo configurar un script y enviar archivos mediante una ruta de comandos.
+Se envia el archivo de formato sh en formato .txt debido a que la plataforma indica como que no admite dicho formato.
+
+- Objetivo Principal:
+Desarrollar un Script de Bash que realice funciones como listar usuarios, grupos y terminales que existan dentro del sistema, así como toda la información disponible respecto a algún usuario y la validación de cada una de ellas.
+
+- Objetivos Específicos: 
+Utilizar comandos para movilizar archivos mediante el uso de servidores.
+Realizar un correcto uso de scripts aplicándolo según lo requerido y que uso se le va a dar.
+
+Scripts de Bash: Se utiliza una serie de comandos dentro del documento nano y utilizando la función #!/bin/bash: 
+
+1. 
+mostrar_menu() {
+    echo "1. Listar los usuarios existentes en el sistema"
+    echo "2. Listar todos los grupos existentes en el sistema"
+    echo "3. Listar las terminales disponibles en el sistema"
+    echo "4. Mostrar los grupos de un usuario"
+    echo "5. Mostrar los usuarios de un grupo"
+    echo "6. Mostrar toda la información de un usuario"
+    echo "7. Salir"
+    echo -n "Elija una opción: "
+    read opcion
+}
+
+2.
+listar_usuarios() {
+    echo "Usuarios en el sistema:"
+    cut -d: -f1 /etc/passwd
+}
+
+3.
+listar_grupos() {
+    echo "Grupos en el sistema:"
+    cut -d: -f1 /etc/group
+}
+
+4.
+listar_terminales() {
+    echo "Terminales disponibles:"
+    who -T | cut -d' ' -f2
+}
+
+5.
+mostrar_grupos_usuario() {
+    echo -n "Ingrese el nombre del usuario: "
+    read usuario
+    if id "$usuario" &>/dev/null; then
+        echo "Grupos de $usuario:"
+        groups "$usuario"
+    else
+        echo "Error: El usuario '$usuario' no existe."
+    fi
+}
+
+6.
+mostrar_usuarios_grupo() {
+    echo -n "Ingrese el nombre del grupo: "
+    read grupo
+    if getent group "$grupo" &>/dev/null; then
+        echo "Usuarios en el grupo '$grupo':"
+        getent group "$grupo" | cut -d: -f4
+    else
+        echo "Error: El grupo '$grupo' no existe."
+    fi
+}
+
+7.
+mostrar_info_usuario() {
+    echo -n "Ingrese el nombre del usuario: "
+    read usuario
+    if id "$usuario" &>/dev/null; then
+        echo "Información de $usuario:"
+        echo "Grupos: $(groups "$usuario")"
+        echo "Terminales: $(who | grep "$usuario" | cut -d' ' -f2)"
+        echo "Permisos: $(ls -l /home/$usuario)"
+        echo "Contraseña: $(passwd -S "$usuario")"
+    else
+        echo "Error: El usuario '$usuario' no existe."
+    fi
+}
+
+8.
+while true; do
+    mostrar_menu
+    case $opcion in
+        1) listar_usuarios ;;
+        2) listar_grupos ;;
+        3) listar_terminales ;;
+        4) mostrar_grupos_usuario ;;
+        5) mostrar_usuarios_grupo ;;
+        6) mostrar_info_usuario ;;
+        7) echo "Saliendo..."; exit 0 ;;
+        *) echo "Opción inválida. Por favor, elija una opción válida." ;;
+    esac
+done
+
+- Conclusiones: Una vez realizada la actividad se concluye que el crear un script en bash puede ser util en tareas que requieren automatización en tareas repetitivas, lo que garantiza que el trabajo sea mejor realizado, además, durante la realización del trabajo se debieron solucionar algunos problemas respecto al funcionamiento del mismo por lo que se entiende el cómo poder enfrentar y comprender dichos desafíos.
+
+- Recomendaciones: Se debe buscar e investigar formas de optimización respecto al script para aumentar su eficacia y disminuir el rango de error que pueda indicar para poder asegurarse de que funcione correctamente sin presentar falla alguna.
+
+A continuación, se indican evidencias de la correcta realización del trabajo:
 
 [Comandos utilizados para configurar el script.pdf](https://github.com/user-attachments/files/18341465/Comandos.utilizados.para.configurar.el.script.pdf)
 
@@ -8,4 +109,13 @@ Resumen de la Práctica
 
 [logs.txt](https://github.com/user-attachments/files/18341468/logs.txt)
 
-El archivo.sh se lo entrega de manera aparte debido a que la plataforma github no es compatible con el formato.sh  
+El archivo.sh se lo entrega en formato .txt debido a que la plataforma GitHub no admite del tipo .sh 
+[Practica3..txt](https://github.com/user-attachments/files/18341637/Practica3.txt)
+
+- Referencias:
+
+Computer New Age, (2019, marzo 09). Scripting Linux Bash: Ejecutar un script en el arranque. Tomado de https://computernewage.com/2019/03/09/scripting-linux-bash-ejecutar-script-arranque/
+
+Linux Console. (Sin fecha).  Cómo crear y ejecutar un script en Linux. Investigado a través de https://es.linux-console.net/?p=19972
+
+freeCodeCamp. (sin fecha). Guía para principiantes de Git y GitHub. Investigado en https://www.freecodecamp.org/espanol/news/guia-para-principiantes-de-git-y-github/
