@@ -1,0 +1,1 @@
+Se realizó el respectivo trabajo solicitado, adjuntado distintas evidencias y comprobaciones del correcto funcionamiento, además se logra comprender mejor durante la practica el cómo configurar un script y enviar archivos mediante una ruta de comandos.
